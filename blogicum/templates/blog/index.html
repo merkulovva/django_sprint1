@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block 'title' %}
+Лента записей
+{% endblock %}
+{% block "content" %}
+        <h1>Лента записей</h1>
+        
+        {% for comments in comments_list %}
+        <hr>
+        <article>
+            <ul>
+                <li>Место: {{comments.location}}</li>
+                <li>Дата: {{comments.date}}</li>
+                <li>Категория: <a href="{% url 'blog:category_posts' comments.category %}">{{comments.category}}</a></li>
+            </ul>
+                <p>
+                    {{comments.text|truncatewords:10}}
+                </p>
+            <a href="{% url 'blog:post_detail' comments.id %}">Читать полный текст</a>
+                
+        </article>
+         {% endfor %}
+{% endblock %}
+
+
+      
